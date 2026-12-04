@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News &amp; Announcements | EICCA</title>
+  <meta name="description" content="Current and past news and announcements from the Ethiopian Islamic Community Center of Arizona.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        <span class="logo-text">EICCA</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+        <span></span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="membership.html">Membership</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="resources.html">Resources</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donate.html" class="btn btn-gold btn-small">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== PAGE BANNER ===== -->
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Stay Informed</p>
+        <h1>News &amp; Announcements</h1>
+      </div>
+    </section>
+
+    <!-- ===== CURRENT ANNOUNCEMENTS ===== -->
+    <section class="section" id="current">
+      <div class="container">
+        <h2 class="section-title">Current Announcements</h2>
+        <div id="current-list" class="announcements"></div>
+      </div>
+    </section>
+
+    <!-- ===== ARCHIVE ===== -->
+    <section class="section section-alt" id="archive">
+      <div class="container">
+        <h2 class="section-title">Archive of Past Announcements</h2>
+        <div id="archive-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>EICCA</h4>
+        <p>Ethiopian Islamic Community Center of Arizona</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="announcements.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="membership.html">Membership</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>eicca616@email.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Ethiopian Islamic Community Center of Arizona. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const announcements = [
+      { date: "2026-12-01", title: "Announcement Title", important: true,
+        body: "Write the announcement details here.", expires: "2027-01-31" },
+      { date: "2026-11-24", title: "Announcement Title",
+        body: "Write the announcement details here.", expires: "2027-01-31" },
+      { date: "2026-11-15", title: "Announcement With a Button",
+        body: "Write the announcement details here.", expires: "2027-01-31",
+        link: "events.html", linkText: "View Events" },
+      { date: "2026-09-10", title: "Past Announcement Title",
+        body: "This one has already expired, so it shows in the archive.", expires: "2026-10-01" },
+      { date: "2025-12-05", title: "Older Announcement Title",
+        body: "Write the announcement details here.", expires: "2026-01-15" }
+    ];
+
+    /* ---------- helpers ---------- */
+    const pad = n => String(n).padStart(2, "0");
+    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const parseDate = str => { const [y, m, d] = str.split("-").map(Number); return new Date(y, m - 1, d); };
+    const fmtDate = str => parseDate(str).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    const bodyHtml = s => esc(s || "").replace(/\n/g, "<br>");
+    const safeLink = u => /^(https?:\/\/|[A-Za-z0-9_\-\/.#?=&]+$)/.test(u || "") ? u : "";
+
+    const now = new Date();
+    const todayStr = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+    const isCurrent = a => !a.expires || a.expires >= todayStr;
+    const newestFirst = (a, b) => b.date.localeCompare(a.date);
+
+    const current = announcements.filter(isCurrent).sort(newestFirst);
+    const archived = announcements.filter(a => !isCurrent(a)).sort(newestFirst);
+
+    /* ---------- current announcements ---------- */
+    document.getElementById("current-list").innerHTML = current.length
+      ? current.map(a => {
+          const url = safeLink(a.link);
+          return `
+            <article class="announcement">
+              <time datetime="${a.date}">${fmtDate(a.date)}</time>
+              ${a.important ? '<span class="badge">Important</span>' : ""}
+              <h3>${esc(a.title)}</h3>
+              <p>${bodyHtml(a.body)}</p>
+              ${url ? `<a class="btn btn-green btn-small announcement-btn" href="${esc(url)}">${esc(a.linkText || "Learn more")}</a>` : ""}
+            </article>`;
+        }).join("")
+      : "<p>There are no current announcements. Please check back soon!</p>";
+
+    /* ---------- archive, grouped by year ---------- */
+    const archiveEl = document.getElementById("archive-list");
+    if (archived.length === 0) {
+      archiveEl.innerHTML = "<p>No past announcements yet.</p>";
+    } else {
+      const years = [...new Set(archived.map(a => a.date.slice(0, 4)))];
+      archiveEl.innerHTML = years.map(y => `
+        <h3 class="archive-year">${y}</h3>
+        <div class="accordion">
+          ${archived.filter(a => a.date.startsWith(y)).map(a => {
+            const url = safeLink(a.link);
+            return `
+            <details>
+              <summary><span><small class="acc-date">${fmtDate(a.date)}</small><br>${esc(a.title)}</span></summary>
+              <div class="acc-body">
+                <p>${bodyHtml(a.body)}</p>
+                ${url ? `<p><a class="text-link" href="${esc(url)}">${esc(a.linkText || "Learn more")} &rarr;</a></p>` : ""}
+              </div>
+            </details>`;
+          }).join("")}
+        </div>`).join("");
+    }
+  </script>
+
+</body>
+</html>

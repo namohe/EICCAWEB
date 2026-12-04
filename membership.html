@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership | EICCA</title>
+  <meta name="description" content="Join the Ethiopian Islamic Community Center of Arizona: membership information, regulations, application, payment, renewal, benefits and FAQ.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">E</span>
+        <span class="logo-text">EICCA</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+        <span></span>
+      </label>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="membership.html" class="active">Membership</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="resources.html">Resources</a>
+        <a href="volunteer.html">Volunteer</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="donation.html" class="btn btn-gold btn-small">Donate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== PAGE BANNER ===== -->
+    <section class="page-banner">
+      <div class="container">
+        <p class="eyebrow">Be Part of the Community</p>
+        <h1>Membership</h1>
+      </div>
+    </section>
+
+    <!-- ===== MEMBERSHIP INFORMATION ===== -->
+    <section class="section" id="information">
+      <div class="container">
+        <h2 class="section-title">Membership Information</h2>
+
+        <div class="notice">
+          <strong>Eligibility:</strong> Membership is open to all Ethiopian Muslims who support the mission and objectives of EICCA.
+          Members must abide by the bylaws and actively contribute to the growth and welfare of the community.
+        </div>
+
+        <h3 class="sub-title">Types of Membership</h3>
+        <div class="grid grid-2">
+          <article class="card">
+            <div class="card-icon">&#127968;</div>
+            <h3>Family Membership</h3>
+            <p>Includes parents and children under 26 living in the same household.</p>
+            <p class="price">$100 <small>/ year</small></p>
+          </article>
+          <article class="card">
+            <div class="card-icon">&#128100;</div>
+            <h3>Individual Membership</h3>
+            <p>For single adults 18 years and older who live alone.</p>
+            <p class="price">$100 <small>/ year</small></p>
+          </article>
+        </div>
+
+        <h3 class="sub-title">Membership Regulations</h3>
+        <div class="accordion">
+
+          <details open>
+            <summary>Age &amp; Voting Rights</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Members 21 years and older are eligible to obtain individual membership or family membership and may hold office.</li>
+                <li>Members 18 years and older who live with parents/guardians or live alone, and who are part of a family membership or individual membership, have voting rights, provided they are active participants in the Center's programs.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Dues &amp; Payments</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Membership dues are determined annually by the Board.</li>
+                <li>Dues must be paid electronically and on time.</li>
+                <li>A $15 late fee is applied one week after the due date, and an additional $10 is added for every subsequent week until payment is completed.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Registration &amp; Good Standing</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Membership terms are one year, renewable upon good standing.</li>
+                <li>A one-time membership registration fee is applied at the time of enrollment.</li>
+                <li>Only members in good standing (dues current and active participation) may vote or hold office.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Termination of Membership</summary>
+            <div class="acc-body">
+              <ul>
+                <li>Membership may be suspended or revoked by a two-thirds (2/3) vote of the Board for conduct inconsistent with Islamic principles or the interests of the Center, after notice and an opportunity to respond.</li>
+              </ul>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ONLINE APPLICATION ===== -->
+    <section class="section-alt" id="apply">
+      <div class="container">
+        <h2 class="section-title">Online Membership Application</h2>
+
+        <form class="form-card" action="https://formspree.io/f/xqpbzvka" method="POST">
+          <input type="hidden" name="_subject" value="New EICCA membership application">
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="app-type">Membership type</label>
+              <select id="app-type" name="membership_type" required>
+                <option value="">Select a type</option>
+                <option value="Family">Family Membership</option>
+                <option value="Individual">Individual Membership</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="app-name">Full name</label>
+              <input type="text" id="app-name" name="name" required>
+            </div>
+            <div class="field">
+              <label for="app-email">Email</label>
+              <input type="email" id="app-email" name="email" required>
+            </div>
+            <div class="field">
+              <label for="app-phone">Phone</label>
+              <input type="tel" id="app-phone" name="phone" required>
+            </div>
+            <div class="field">
+              <label for="app-street">Street address</label>
+              <input type="text" id="app-street" name="street" required>
+            </div>
+            <div class="field">
+              <label for="app-city">City</label>
+              <input type="text" id="app-city" name="city" required>
+            </div>
+            <div class="field">
+              <label for="app-zip">ZIP code</label>
+              <input type="text" id="app-zip" name="zip" inputmode="numeric" required>
+            </div>
+            <div class="field full">
+              <label for="app-household">Household members (Family Membership only)</label>
+              <textarea id="app-household" name="household_members" rows="3" placeholder="Name and age of each family member living in your household"></textarea>
+            </div>
+            <div class="field full">
+              <label class="check">
+                <input type="checkbox" name="agreement" value="Agreed" required>
+                <span>I have read the membership regulations above and agree to abide by the bylaws of EICCA.</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold">Submit Application</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section" id="faq">
+      <div class="container">
+        <h2 class="section-title">Membership FAQ</h2>
+        <div class="accordion">
+
+          <details>
+            <summary>Who can become a member?</summary>
+            <div class="acc-body"><p>Membership is open to all Ethiopian Muslims who support the mission and objectives of EICCA and agree to abide by the bylaws.</p></div>
+          </details>
+
+          <details>
+            <summary>What is the difference between Family and Individual membership?</summary>
+            <div class="acc-body"><p>A Family Membership includes parents and children under 26 living in the same household. An Individual Membership is for single adults 18 years and older who live alone.</p></div>
+          </details>
+
+          <details>
+            <summary>Who can vote and hold office?</summary>
+            <div class="acc-body"><p>Members 18 and older who are part of a family or individual membership may vote, provided they are active participants in the Center's programs. Members 21 and older may hold office. In both cases, only members in good standing (dues current, active participation) may vote or hold office.</p></div>
+          </details>
+
+          <details>
+            <summary>How long does membership last?</summary>
+            <div class="acc-body"><p>Membership terms are one year and are renewable upon good standing.</p></div>
+          </details>
+
+          <details>
+            <summary>How much are the dues and how do I pay?</summary>
+            <div class="acc-body"><p>Dues are determined annually by the Board and must be paid electronically. A one-time registration fee applies when you first enroll.</p></div>
+          </details>
+
+          <details>
+            <summary>What happens if I pay late?</summary>
+            <div class="acc-body"><p>A $15 late fee is applied one week after the due date, and an additional $10 is added for every subsequent week until payment is completed.</p></div>
+          </details>
+
+          <details>
+            <summary>Can a membership be suspended or ended?</summary>
+            <div class="acc-body"><p>Yes. Membership may be suspended or revoked by a two-thirds (2/3) vote of the Board for conduct inconsistent with Islamic principles or the interests of the Center, after notice and an opportunity to respond.</p></div>
+          </details>
+
+          <details>
+            <summary>I have another question. Who do I contact?</summary>
+            <div class="acc-body"><p>Please visit our <a href="contact.html" class="text-link">Contact page</a> and we will be happy to help.</p></div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>EICCA</h4>
+        <p>Ethiopian Islamic Community Center of Arizona</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="about.html">About</a>
+        <a href="programs.html">Programs</a>
+        <a href="events.html">Events</a>
+        <a href="membership.html">Membership</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>eicca616@email.org</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Ethiopian Islamic Community Center of Arizona. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
