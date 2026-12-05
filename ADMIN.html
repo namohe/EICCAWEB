@@ -232,65 +232,69 @@
   </footer>
 
   // Allow login on Firebase
-  <script type="module">
-    // Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
-  authDomain: "eiccalogin.firebaseapp.com",
-  projectId: "eiccalogin",
-  storageBucket: "eiccalogin.firebasestorage.app",
-  messagingSenderId: "478057300059",
-  appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
-  measurementId: "G-8T8HRN17S4"
-};
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+    apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
+    authDomain: "eiccalogin.firebaseapp.com",
+    projectId: "eiccalogin",
+    storageBucket: "eiccalogin.firebasestorage.app",
+    messagingSenderId: "478057300059",
+    appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
+    measurementId: "G-8T8HRN17S4"
+  };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-  const loginForm = document.getElementById('login-form');
-  const dashboard = document.getElementById('dashboard');
-  const loginSection = document.getElementById('login-section');
-  const logoutBtn = document.getElementById('logout-btn');
-  const errorMsg = document.getElementById('login-error');
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-  // Show dashboard only if logged in
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      loginSection.style.display = 'none';
-      dashboard.style.display = 'block';
-    } else {
-      loginSection.style.display = 'block';
-      dashboard.style.display = 'none';
-    }
-  });
+    const loginForm = document.getElementById('login-form');
+    const dashboard = document.getElementById('dashboard');
+    const loginSection = document.getElementById('login-section');
+    const logoutBtn = document.getElementById('logout-btn');
+    const errorMsg = document.getElementById('login-error');
 
-  // Log in
-  loginForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('admin-email').value;
-    const password = document.getElementById('admin-password').value;
+    // Show dashboard only if logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginSection.style.display = 'none';
+        dashboard.style.display = 'block';
+      } else {
+        loginSection.style.display = 'block';
+        dashboard.style.display = 'none';
+      }
+    });
 
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      errorMsg.style.display = 'none';
-    } catch (error) {
-      errorMsg.textContent = "Wrong email or password. Please try again.";
-      errorMsg.style.display = 'block';
-    }
-  });
+    // Log in
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value;
+      const password = document.getElementById('admin-password').value;
 
-  // Log out
-  logoutBtn.addEventListener('click', async () => {
-    await signOut(auth);
-    window.scrollTo(0, 0);
-  });
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        errorMsg.style.display = 'none';
+      } catch (error) {
+        console.log(error.code);
+        if (error.code === 'auth/invalid-credential') {
+          errorMsg.textContent = "Wrong email or password. Check Firebase Users to make sure this account exists.";
+        } else if (error.code === 'auth/unauthorized-domain') {
+          errorMsg.textContent = "This domain is not in Firebase Authorized Domains. Add your github.io domain in Firebase.";
+        } else {
+          errorMsg.textContent = "Login failed: " + error.code;
+        }
+        errorMsg.style.display = 'block';
+      }
+    });
+
+    // Log out
+    logoutBtn.addEventListener('click', async () => {
+      await signOut(auth);
+      window.scrollTo(0, 0);
+    });
   </script>
 
 </body>
