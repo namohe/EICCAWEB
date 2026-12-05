@@ -49,19 +49,23 @@
 
     <!-- Admin Login -->
       <section class="section" id="login-section">
-      <div class="container">
-        <h2 class="section-title">Secure Admin Login</h2>
-        <p style="text-align: center;">This area is for EICCA board members and authorized admins only.</p>
+       <div class="container">
+        <h2 class="section-title">Admin Login</h2>
+        <p class="login-note">This area is for EICCA board members and authorized admins only.</p>
 
-        <form class="form form-centered" id="login-form" action="javascript:void(0);">
-          <label for="admin-email">Email *</label>
-          <input type="email" id="admin-email" required placeholder="admin@eicca.org">
-
-          <label for="admin-password">Password *</label>
-          <input type="password" id="admin-password" required placeholder="••••••••">
-
+        <form class="form-card" id="login-form">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="admin-email">Email *</label>
+              <input type="email" id="admin-email" required placeholder="admin@eicca.org" autocomplete="username">
+            </div>
+            <div class="field full">
+              <label for="admin-password">Password *</label>
+              <input type="password" id="admin-password" required placeholder="••••••••" autocomplete="current-password">
+            </div>
+          </div>
           <button type="submit" class="btn btn-gold">Log In</button>
-          <p id="login-error" style="color: #B00020; text-align: center; display: none;"></p>
+          <p id="login-error" style="display:none;"></p>
         </form>
       </div>
     </section>
