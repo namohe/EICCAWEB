@@ -15,7 +15,6 @@
   <!-- ===== HEADER / NAV ===== -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="logo">
         <span class="logo-mark">E</span>
         <span class="logo-text">EICCA</span>
       </a>
@@ -59,7 +58,7 @@
       </div>
     </section>
 
-    <!-- ===== SECURE ADMIN LOGIN ===== -->
+    ===== SECURE ADMIN LOGIN =====
     <section class="section" id="login-section">
       <div class="container">
         <h2 class="section-title">Secure Admin Login</h2>
@@ -181,20 +180,21 @@
       </section>
 
       <!-- ===== UPLOAD PHOTOS AND DOCUMENTS ===== -->
-      <section class="section" id="uploads">
-        <div class="container">
-          <h2 class="section-title">Upload Photos and Documents</h2>
-          <div class="notice">
-            <p><strong>For now, upload through GitHub:</strong></p>
-            <ol class="steps">
-              <li>Go to GitHub → your repo → Upload files</li>
-              <li>Put photos in <code>images/</code> folder</li>
-              <li>Put PDFs in <code>pdfs/</code> folder</li>
-              <li>Then add the link on the Gallery / Resources page</li>
-            </ol>
+      <section class="section" id="add-album">
+      <div class="container">
+        <h2 class="section-title">Add Photo Album</h2>
+        <form class="form-card" id="album-form">
+          <div class="form-grid">
+            <div class="field full"><label for="album-title">Event Name *</label><input type="text" id="album-title" required></div>
+            <div class="field full"><label for="album-date">Date *</label><input type="date" id="album-date" required></div>
+            <div class="field full"><label for="album-desc">Description</label><textarea id="album-desc" rows="3"></textarea></div>
+            <div class="field full"><label for="album-link">Google Drive Folder Link *</label><input type="url" id="album-link" required></div>
           </div>
-        </div>
-      </section>
+          <button type="submit" class="btn btn-gold">Save Album</button>
+          <p id="album-status" style="text-align:center;"></p>
+        </form>
+      </div>
+    </section>
 
       <section class="section section-alt">
         <div class="container" style="text-align:center;">

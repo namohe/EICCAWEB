@@ -78,7 +78,7 @@ img { max-width: 100%; display: block; }
 }
 .logo-text { font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; }
 
-.main-nav { display: flex; align-items: center; gap: 22px; font-size: small;}
+.main-nav { display: flex; align-items: center; gap: 22px; font-size: 15px;}
 .main-nav a { color: rgba(255, 255, 255, 0.85); font-weight: 500; transition: color 0.2s; }
 .main-nav a:hover,
 .main-nav a.active { color: var(--gold); }
@@ -803,8 +803,6 @@ button.btn-gold { border: none; cursor: pointer; font-family: inherit; font-size
 }
 
 /* ===== RESOURCES PAGE: cards with a "View PDF" button ===== */
-/* These sit inside <div class="team"> and reuse .member, so we undo the
-   "first card is big and alone on top" rule that the Board of Directors uses. */
 .team .resource-card,
 .team .resource-card:first-child {
   flex: 0 1 calc(33.333% - 16px);
@@ -816,19 +814,7 @@ button.btn-gold { border: none; cursor: pointer; font-family: inherit; font-size
   padding: 30px 22px;
   border-top: 6px solid var(--green);
 }
-.resource-card::before {
-  content: "PDF";
-  display: grid;
-  place-items: center;
-  width: 56px; height: 56px;
-  margin-bottom: 14px;
-  background: var(--green);
-  color: var(--gold);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  border-radius: 12px;
-}
+
 .resource-card h3 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
 .resource-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
 .resource-card .btn { margin-top: auto; }   /* keeps buttons lined up when text lengths differ */
