@@ -9,11 +9,10 @@
 </head>
 <body>
 
-  <!-- ===== HEADER / NAV ===== -->
+  <!-- Site Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
-        <span class="logo-mark">E</span>
         <span class="logo-text">EICCA</span>
       </a>
 
@@ -34,14 +33,14 @@
         <a href="volunteer.html">Volunteer</a>
         <a href="faq.html">FAQ</a>
         <a href="contact.html">Contact</a>
-        <a href="donation.html" class="btn btn-gold btn-small">Donate</a>
+        <a href="donate.html" class="btn btn-gold btn-small">Donate</a>
       </nav>
     </div>
   </header>
 
+  <!-- Main Content -->
   <main>
-
-    <!-- ===== PAGE BANNER ===== -->
+    <!-- Banner -->
     <section class="page-banner">
       <div class="container">
         <p class="eyebrow">Join Us</p>
@@ -49,15 +48,17 @@
       </div>
     </section>
 
-    <!-- ===== UPCOMING EVENTS ===== -->
+    <!-- Upcoming Events -->
     <section class="section" id="upcoming">
       <div class="container">
         <h2 class="section-title">Events</h2>
-        <div id="upcoming-list" class="grid grid-2"></div>
+        <div id="upcoming-list" class="grid grid-2">
+          <p>Loading events...</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== EVENT DETAILS ===== -->
+    <!-- Selected Event Details -->
     <section class="section section-alt" id="details">
       <div class="container">
         <h2 class="section-title">Selected Event</h2>
@@ -65,11 +66,10 @@
       </div>
     </section>
 
-    <!-- ===== ONLINE REGISTRATION ===== -->
+    <!-- Online Registration -->
     <section class="section" id="register">
       <div class="container">
         <h2 class="section-title">Online Registration</h2>
-
         <form class="form-card" action="https://formspree.io/f/xvkrpjod" method="POST">
           <input type="hidden" name="_subject" value="New EICCA event registration">
 
@@ -78,22 +78,27 @@
               <label for="reg-event">Event</label>
               <select id="reg-event" name="event" required></select>
             </div>
+
             <div class="field">
               <label for="reg-name">Full name</label>
               <input type="text" id="reg-name" name="name" required>
             </div>
+
             <div class="field">
               <label for="reg-email">Email</label>
               <input type="email" id="reg-email" name="email" required>
             </div>
+
             <div class="field">
               <label for="reg-phone">Phone</label>
               <input type="tel" id="reg-phone" name="phone">
             </div>
+
             <div class="field">
               <label for="reg-guests">Number of attendees</label>
               <input type="number" id="reg-guests" name="attendees" min="1" max="20" value="1" required>
             </div>
+
             <div class="field full">
               <label for="reg-notes">Notes (optional)</label>
               <textarea id="reg-notes" name="notes" rows="3"></textarea>
@@ -105,7 +110,7 @@
       </div>
     </section>
 
-    <!-- ===== CALENDAR VIEW ===== -->
+    <!-- Calendar View -->
     <section class="section section-alt" id="calendar">
       <div class="container">
         <h2 class="section-title">Calendar View</h2>
@@ -121,17 +126,16 @@
       </div>
     </section>
 
-    <!-- ===== PAST EVENTS ARCHIVE ===== -->
+    <!-- Past Events Archive -->
     <section class="section" id="archive">
       <div class="container">
         <h2 class="section-title">Past Events Archive</h2>
         <div id="archive-list" class="archive-list"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -155,171 +159,291 @@
     </div>
   </footer>
 
-  <script>
-    const events = [
-      { id: "e1", title: "Event Title Here", date: "2026-12-06", start: "18:00", end: "20:00",
-        location: "Location, Arizona", description: "Write the full details of this event here." },
-      { id: "e2", title: "Event Title Here", date: "2026-12-13", start: "17:00", end: "19:00",
-        location: "Location, Arizona", description: "Write the full details of this event here." },
-      { id: "e3", title: "Event Title Here", date: "2026-12-20", start: "16:00", end: "18:30",
-        location: "Location, Arizona", description: "Write the full details of this event here." },
-      { id: "e4", title: "Past Event Title", date: "2026-11-15", start: "18:00", end: "20:00",
-        location: "Location, Arizona", description: "Description of this past event." },
-      { id: "e5", title: "Past Event Title", date: "2026-10-18", start: "17:00", end: "19:00",
-        location: "Location, Arizona", description: "Description of this past event." }
-    ];
+  <!-- Firebase & Events Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    /* ---------- helpers ---------- */
-    const pad = n => String(n).padStart(2, "0");
-    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const parseDate = str => { const [y, m, d] = str.split("-").map(Number); return new Date(y, m - 1, d); };
-    const fmtDate = str => parseDate(str).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-    const fmtTime = t => { const [h, m] = t.split(":").map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); };
+    const firebaseConfig = {
+      apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
+      authDomain: "eiccalogin.firebaseapp.com",
+      projectId: "eiccalogin",
+      storageBucket: "eiccalogin.firebasestorage.app",
+      messagingSenderId: "478057300059",
+      appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
+      measurementId: "G-8T8HRN17S4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Helper Utilities
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const parseDate = (str) => {
+      const [y, m, d] = String(str).split("-").map(Number);
+      return new Date(y, m - 1, d);
+    };
+
+    const fmtDate = (str) =>
+      parseDate(str).toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+    const fmtTime = (t) => {
+      if (!t) return "";
+      const [h, m] = String(t).split(":").map(Number);
+      return new Date(2000, 0, 1, h, m || 0).toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit"
+      });
+    };
 
     const now = new Date();
-    const todayStr = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+    const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 
     function gcalLink(e) {
       const day = e.date.replace(/-/g, "");
-      return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      const start = String(e.start || "18:00").replace(":", "");
+      const end = String(e.end || "19:00").replace(":", "");
+
+      return (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE" +
         "&text=" + encodeURIComponent(e.title) +
-        "&dates=" + day + "T" + e.start.replace(":", "") + "00/" + day + "T" + e.end.replace(":", "") + "00" +
+        "&dates=" + `${day}T${start}00/${day}T${end}00` +
         "&ctz=America/Phoenix" +
-        "&details=" + encodeURIComponent(e.description) +
-        "&location=" + encodeURIComponent(e.location);
+        "&details=" + encodeURIComponent(e.description || "") +
+        "&location=" + encodeURIComponent(e.location || "")
+      );
     }
 
-    const upcoming = events.filter(e => e.date >= todayStr).sort((a, b) => a.date.localeCompare(b.date));
-    const past = events.filter(e => e.date < todayStr).sort((a, b) => b.date.localeCompare(a.date));
-    const byId = id => events.find(e => e.id === id);
+    // State
+    let events = [];
+    let upcoming = [];
+    let past = [];
 
-    /* ---------- upcoming events ---------- */
-    const upcomingList = document.getElementById("upcoming-list");
-    if (upcoming.length === 0) {
-      upcomingList.innerHTML = "<p>No upcoming events right now. Please check back soon!</p>";
-    } else {
-      upcomingList.innerHTML = upcoming.map(e => {
-        const d = parseDate(e.date);
-        return `
-          <article class="event">
-            <div class="event-date">
-              <span class="month">${d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}</span>
-              <span class="day">${pad(d.getDate())}</span>
-            </div>
-            <div class="event-info">
-              <h3>${esc(e.title)}</h3>
-              <p class="meta">${fmtTime(e.start)} &ndash; ${fmtTime(e.end)} &bull; ${esc(e.location)}</p>
-              <p>${esc(e.description)}</p>
-              <div class="event-actions">
-                <button type="button" class="btn btn-green btn-small" data-action="details" data-id="${e.id}">Details</button>
-                <button type="button" class="btn btn-line btn-small" data-action="register" data-id="${e.id}">Register</button>
-                <a class="btn btn-line btn-small" href="${gcalLink(e)}" target="_blank" rel="noopener">+ Google Calendar</a>
+    const byId = (id) => events.find((e) => e.id === id);
+
+    // Load Events from Firestore
+    async function loadEvents() {
+      try {
+        const snap = await getDocs(query(collection(db, "events"), orderBy("date")));
+        events = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        console.log("Firestore read failed", err);
+      }
+
+      if (!events.length) {
+        events = [
+          {
+            id: "fallback1",
+            title: "Community Gathering",
+            date: "2026-12-06",
+            start: "18:00",
+            end: "20:00",
+            location: "EICCA Center, Arizona",
+            description: "Check back soon for upcoming events. Admins can add events from the Admin Dashboard."
+          }
+        ];
+      }
+
+      upcoming = events
+        .filter((e) => e.date >= todayStr)
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      past = events
+        .filter((e) => e.date < todayStr)
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      initEventsPage();
+    }
+
+    // Initialize UI Components
+    function initEventsPage() {
+      // 1. Render Upcoming Events
+      const upcomingList = document.getElementById("upcoming-list");
+      if (!upcoming.length) {
+        upcomingList.innerHTML = "<p>No upcoming events right now. Please check back soon!</p>";
+      } else {
+        upcomingList.innerHTML = upcoming
+          .map((e) => {
+            const d = parseDate(e.date);
+            return `
+              <article class="event">
+                <div class="event-date">
+                  <span class="month">${d.toLocaleDateString("en-US", { month: "short" }).toUpperCase()}</span>
+                  <span class="day">${pad(d.getDate())}</span>
+                </div>
+                <div class="event-info">
+                  <h3>${esc(e.title)}</h3>
+                  <p class="meta">${fmtTime(e.start)} &ndash; ${fmtTime(e.end)} &bull; ${esc(e.location)}</p>
+                  <p>${esc(e.description)}</p>
+                  <div class="event-actions">
+                    <button type="button" class="btn btn-green btn-small" data-action="details" data-id="${e.id}">Details</button>
+                    <button type="button" class="btn btn-line btn-small" data-action="register" data-id="${e.id}">Register</button>
+                    <a class="btn btn-line btn-small" href="${gcalLink(e)}" target="_blank" rel="noopener">+ Google Calendar</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      // 2. Render Selected Event Details
+      const detailsBox = document.getElementById("details-box");
+      function renderDetails(e) {
+        if (!e) {
+          detailsBox.innerHTML = "<p>No upcoming events right now. Please check back soon!</p>";
+          return;
+        }
+
+        const ended = e.date < todayStr;
+        detailsBox.innerHTML = `
+          <p class="eyebrow dark">${ended ? "Past Event" : "Upcoming Event"}</p>
+          <h3>${esc(e.title)}</h3>
+          <div class="detail-meta">
+            <div><span>Date</span><strong>${fmtDate(e.date)}</strong></div>
+            <div><span>Time</span><strong>${fmtTime(e.start)} &ndash; ${fmtTime(e.end)}</strong></div>
+            <div><span>Location</span><strong>${esc(e.location)}</strong></div>
+          </div>
+          <p>${esc(e.description)}</p>
+          <div class="event-actions">
+            ${
+              ended
+                ? "<em>This event has already taken place.</em>"
+                : `<button type="button" class="btn btn-gold btn-small" data-action="register" data-id="${e.id}">Register for this event</button>
+                   <a class="btn btn-line btn-small" href="${gcalLink(e)}" target="_blank" rel="noopener">Add to Google Calendar</a>`
+            }
+          </div>
+        `;
+      }
+      renderDetails(upcoming[0]);
+
+      // 3. Populate Registration Dropdown
+      const regSelect = document.getElementById("reg-event");
+      regSelect.innerHTML = upcoming.length
+        ? '<option value="">Select an event</option>' +
+          upcoming
+            .map(
+              (e) =>
+                `<option value="${esc(e.title)} (${e.date})" data-id="${e.id}">${esc(e.title)} &ndash; ${fmtDate(e.date)}</option>`
+            )
+            .join("")
+        : '<option value="">No events open for registration</option>';
+
+      // 4. Render Past Events Archive
+      const archiveList = document.getElementById("archive-list");
+      archiveList.innerHTML = past.length
+        ? past
+            .map(
+              (e) => `
+              <div class="archive-item">
+                <span class="archive-date">${fmtDate(e.date)}</span>
+                <span class="archive-title">
+                  <strong>${esc(e.title)}</strong><br>
+                  <small>${esc(e.location)}</small>
+                </span>
+                <button type="button" class="btn btn-line btn-small" data-action="details" data-id="${e.id}">View</button>
               </div>
-            </div>
-          </article>`;
-      }).join("");
+            `
+            )
+            .join("")
+        : "<p>No past events yet.</p>";
+
+      // 5. Render Calendar View
+      const calGrid = document.getElementById("cal-grid");
+      const calLabel = document.getElementById("cal-label");
+      let viewYear = now.getFullYear();
+      let viewMonth = now.getMonth();
+
+      const eventsByDate = {};
+      events.forEach((e) => {
+        (eventsByDate[e.date] = eventsByDate[e.date] || []).push(e);
+      });
+
+      function renderCalendar() {
+        const first = new Date(viewYear, viewMonth, 1);
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        calLabel.textContent = first.toLocaleDateString("en-US", {
+          month: "long",
+          year: "numeric"
+        });
+
+        let html = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+          .map((d) => `<div class="cal-dow">${d}</div>`)
+          .join("");
+
+        for (let i = 0; i < first.getDay(); i++) {
+          html += '<div class="cal-day empty"></div>';
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${viewYear}-${pad(viewMonth + 1)}-${pad(d)}`;
+          const list = eventsByDate[ds] || [];
+          const cls = `cal-day${ds === todayStr ? " today" : ""}${list.length ? " has-event" : ""}`;
+
+          html += list.length
+            ? `<button type="button" class="${cls}" data-action="details" data-id="${list[0].id}" title="${esc(list.map((e) => e.title).join(", "))}">${d}<span class="dot"></span></button>`
+            : `<div class="${cls}">${d}</div>`;
+        }
+
+        calGrid.innerHTML = html;
+      }
+
+      document.getElementById("cal-prev").onclick = () => {
+        viewMonth--;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear--;
+        }
+        renderCalendar();
+      };
+
+      document.getElementById("cal-next").onclick = () => {
+        viewMonth++;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear++;
+        }
+        renderCalendar();
+      };
+
+      renderCalendar();
+
+      // 6. Event Delegation for Details & Register Buttons
+      document.addEventListener("click", (ev) => {
+        const btn = ev.target.closest("[data-action]");
+        if (!btn) return;
+
+        const e = byId(btn.dataset.id);
+        if (!e) return;
+
+        if (btn.dataset.action === "details") {
+          renderDetails(e);
+          document.getElementById("details").scrollIntoView({ behavior: "smooth" });
+        }
+
+        if (btn.dataset.action === "register") {
+          const opt = [...regSelect.options].find((o) => o.dataset.id === e.id);
+          if (opt) regSelect.value = opt.value;
+          document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("reg-name").focus({ preventScroll: true }), 500);
+        }
+      });
     }
 
-    /* ---------- event details panel ---------- */
-    const detailsBox = document.getElementById("details-box");
-
-    function renderDetails(e) {
-      if (!e) {
-        detailsBox.innerHTML = "<p>No upcoming events right now. Please check back soon!</p>";
-        return;
-      }
-      const ended = e.date < todayStr;
-      detailsBox.innerHTML = `
-        <p class="eyebrow dark">${ended ? "Past Event" : "Upcoming Event"}</p>
-        <h3>${esc(e.title)}</h3>
-        <div class="detail-meta">
-          <div><span>Date</span><strong>${fmtDate(e.date)}</strong></div>
-          <div><span>Time</span><strong>${fmtTime(e.start)} &ndash; ${fmtTime(e.end)}</strong></div>
-          <div><span>Location</span><strong>${esc(e.location)}</strong></div>
-        </div>
-        <p>${esc(e.description)}</p>
-        <div class="event-actions">
-          ${ended
-            ? "<em>This event has already taken place.</em>"
-            : `<button type="button" class="btn btn-gold btn-small" data-action="register" data-id="${e.id}">Register for this event</button>
-               <a class="btn btn-line btn-small" href="${gcalLink(e)}" target="_blank" rel="noopener">Add to Google Calendar</a>`}
-        </div>`;
-    }
-    renderDetails(upcoming[0]);
-
-    /* ---------- registration dropdown ---------- */
-    const regSelect = document.getElementById("reg-event");
-    regSelect.innerHTML = upcoming.length
-      ? '<option value="">Select an event</option>' +
-        upcoming.map(e => `<option value="${esc(e.title)} (${e.date})" data-id="${e.id}">${esc(e.title)} &ndash; ${fmtDate(e.date)}</option>`).join("")
-      : '<option value="">No events open for registration</option>';
-
-    /* ---------- past events archive ---------- */
-    const archiveList = document.getElementById("archive-list");
-    archiveList.innerHTML = past.length
-      ? past.map(e => `
-          <div class="archive-item">
-            <span class="archive-date">${fmtDate(e.date)}</span>
-            <span class="archive-title"><strong>${esc(e.title)}</strong><br><small>${esc(e.location)}</small></span>
-            <button type="button" class="btn btn-line btn-small" data-action="details" data-id="${e.id}">View</button>
-          </div>`).join("")
-      : "<p>No past events yet.</p>";
-
-    /* ---------- calendar ---------- */
-    const calGrid = document.getElementById("cal-grid");
-    const calLabel = document.getElementById("cal-label");
-    let viewYear = now.getFullYear();
-    let viewMonth = now.getMonth();
-
-    const eventsByDate = {};
-    events.forEach(e => { (eventsByDate[e.date] = eventsByDate[e.date] || []).push(e); });
-
-    function renderCalendar() {
-      const first = new Date(viewYear, viewMonth, 1);
-      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      calLabel.textContent = first.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-
-      let html = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => `<div class="cal-dow">${d}</div>`).join("");
-      for (let i = 0; i < first.getDay(); i++) html += '<div class="cal-day empty"></div>';
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ds = viewYear + "-" + pad(viewMonth + 1) + "-" + pad(d);
-        const list = eventsByDate[ds] || [];
-        const cls = "cal-day" + (ds === todayStr ? " today" : "") + (list.length ? " has-event" : "");
-        html += list.length
-          ? `<button type="button" class="${cls}" data-action="details" data-id="${list[0].id}" title="${esc(list.map(e => e.title).join(", "))}">${d}<span class="dot"></span></button>`
-          : `<div class="${cls}">${d}</div>`;
-      }
-      calGrid.innerHTML = html;
-    }
-
-    document.getElementById("cal-prev").addEventListener("click", () => {
-      viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; } renderCalendar();
-    });
-    document.getElementById("cal-next").addEventListener("click", () => {
-      viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; } renderCalendar();
-    });
-    renderCalendar();
-
-    /* ---------- buttons: Details / Register ---------- */
-    document.addEventListener("click", ev => {
-      const btn = ev.target.closest("[data-action]");
-      if (!btn) return;
-      const e = byId(btn.dataset.id);
-      if (!e) return;
-
-      if (btn.dataset.action === "details") {
-        renderDetails(e);
-        document.getElementById("details").scrollIntoView({ behavior: "smooth" });
-      }
-      if (btn.dataset.action === "register") {
-        const opt = [...regSelect.options].find(o => o.dataset.id === e.id);
-        if (opt) regSelect.value = opt.value;
-        document.getElementById("register").scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => document.getElementById("reg-name").focus({ preventScroll: true }), 500);
-      }
-    });
+    loadEvents();
   </script>
-
 </body>
 </html>

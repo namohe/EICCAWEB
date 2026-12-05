@@ -9,11 +9,10 @@
 </head>
 <body>
 
-  <!-- ===== HEADER / NAV ===== -->
+  <!-- Site Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo">
-        <span class="logo-mark">E</span>
         <span class="logo-text">EICCA</span>
       </a>
 
@@ -39,9 +38,9 @@
     </div>
   </header>
 
+  <!-- Main Content -->
   <main>
-
-    <!-- ===== PAGE BANNER ===== -->
+    <!-- Banner -->
     <section class="page-banner">
       <div class="container">
         <p class="eyebrow">Our Community in Pictures</p>
@@ -49,25 +48,26 @@
       </div>
     </section>
 
-    <!-- ===== ALBUMS BY EVENT ===== -->
+    <!-- Event Albums Grid -->
     <section class="section" id="albums">
       <div class="container">
         <h2 class="section-title">Albums by Event</h2>
-        <div id="album-grid" class="album-grid"></div>
+        <div id="album-grid" class="album-grid">
+          <p>Loading albums...</p>
+        </div>
       </div>
     </section>
 
-    <!-- ===== PHOTOS & VIDEOS (selected album) ===== -->
+    <!-- Embedded Google Drive Viewer -->
     <section class="section section-alt" id="viewer">
       <div class="container">
         <h2 class="section-title">Photos &amp; Videos</h2>
         <div id="viewer-box" class="viewer" aria-live="polite"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -93,56 +93,123 @@
     </div>
   </footer>
 
-  <script>
-    const albums = [
-      { id: "event-1", title: "Event Name Here", date: "2026-11-15",
-        description: "A short description of this event.",
-        folder: "YOUR_GOOGLE_DRIVE_FOLDER_LINK_OR_ID" },
-      { id: "event-2", title: "Event Name Here", date: "2026-10-18",
-        description: "A short description of this event.",
-        folder: "YOUR_GOOGLE_DRIVE_FOLDER_LINK_OR_ID" },
-      { id: "event-3", title: "Event Name Here", date: "2026-09-05",
-        description: "A short description of this event.",
-        folder: "YOUR_GOOGLE_DRIVE_FOLDER_LINK_OR_ID" }
-    ];
+  <!-- Firebase & Gallery Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    /* ---------- helpers ---------- */
-    const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    const parseDate = str => { const [y, m, d] = str.split("-").map(Number); return new Date(y, m - 1, d); };
-    const fmtDate = str => parseDate(str).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+    const firebaseConfig = {
+      apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
+      authDomain: "eiccalogin.firebaseapp.com",
+      projectId: "eiccalogin",
+      storageBucket: "eiccalogin.firebasestorage.app",
+      messagingSenderId: "478057300059",
+      appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
+      measurementId: "G-8T8HRN17S4"
+    };
 
-    // Accepts a full Drive folder link or just the folder ID
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Helper Utilities
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const parseDate = (str) => {
+      const [y, m, d] = String(str).split("-").map(Number);
+      return new Date(y, m - 1, d);
+    };
+
+    const fmtDate = (str) =>
+      parseDate(str).toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
     function folderId(value) {
       const m = String(value || "").match(/folders\/([A-Za-z0-9_-]+)/);
       const id = m ? m[1] : String(value || "").trim();
       return /^[A-Za-z0-9_-]{10,}$/.test(id) && !id.startsWith("YOUR_") ? id : "";
     }
 
-    const sorted = albums.slice().sort((a, b) => b.date.localeCompare(a.date));
+    // State & DOM References
+    let albums = [];
+    let sorted = [];
     const grid = document.getElementById("album-grid");
     const box = document.getElementById("viewer-box");
 
-    /* ---------- album cards ---------- */
-    function renderGrid(activeId) {
-      grid.innerHTML = sorted.length ? sorted.map(a => `
-        <button type="button" class="album${a.id === activeId ? " active" : ""}" data-id="${esc(a.id)}" aria-pressed="${a.id === activeId}">
-          <span class="album-cover"${a.cover ? ` style="background-image:url('${esc(a.cover)}')"` : ""}>${a.cover ? "" : "&#128247;"}</span>
-          <span class="album-info">
-            <strong>${esc(a.title)}</strong>
-            <small>${fmtDate(a.date)}</small>
-          </span>
-        </button>`).join("") : "<p>No albums yet. Please check back soon!</p>";
+    // Load Albums from Firestore
+    async function loadAlbums() {
+      try {
+        const snap = await getDocs(query(collection(db, "albums"), orderBy("date", "desc")));
+        albums = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        console.log("Firestore read failed", e);
+      }
+
+      if (!albums.length) {
+        albums = [
+          {
+            id: "welcome",
+            title: "Welcome Album",
+            date: "2026-11-15",
+            description: "Albums added from Admin Dashboard will appear here.",
+            folder: ""
+          }
+        ];
+      }
+
+      sorted = albums.slice().sort((a, b) => b.date.localeCompare(a.date));
+      const initialId = decodeURIComponent(location.hash.slice(1)) || sorted[0]?.id;
+      showAlbum(initialId, false);
     }
 
-    /* ---------- selected album ---------- */
+    // Render Album Cards
+    function renderGrid(activeId) {
+      grid.innerHTML = sorted.length
+        ? sorted
+            .map(
+              (a) => `
+              <button
+                type="button"
+                class="album${a.id === activeId ? " active" : ""}"
+                data-id="${esc(a.id)}"
+                aria-pressed="${a.id === activeId}"
+              >
+                <span
+                  class="album-cover"
+                  ${a.cover ? ` style="background-image:url('${esc(a.cover)}')"` : ""}
+                >
+                  ${a.cover ? "" : "&#128247;"}
+                </span>
+                <span class="album-info">
+                  <strong>${esc(a.title)}</strong>
+                  <small>${fmtDate(a.date)}</small>
+                </span>
+              </button>
+            `
+            )
+            .join("")
+        : "<p>No albums yet. Please check back soon!</p>";
+    }
+
+    // Display Selected Album in Viewer
     function showAlbum(id, scroll) {
-      const a = sorted.find(x => x.id === id);
+      const a = sorted.find((x) => x.id === id);
+
       if (!a) {
-        box.innerHTML = "<p class=\"viewer-empty\">Select an album above to see its photos and videos.</p>";
+        box.innerHTML = '<p class="viewer-empty">Select an album above to see its photos and videos.</p>';
         renderGrid(null);
         return;
       }
+
       const fid = folderId(a.folder);
+
       box.innerHTML = `
         <div class="viewer-head">
           <div>
@@ -150,25 +217,34 @@
             <p class="viewer-meta">${fmtDate(a.date)}</p>
             ${a.description ? `<p>${esc(a.description)}</p>` : ""}
           </div>
-          ${fid ? `<a class="btn btn-line btn-small" href="https://drive.google.com/drive/folders/${fid}" target="_blank" rel="noopener">Open in Google Drive</a>` : ""}
+          ${
+            fid
+              ? `<a class="btn btn-line btn-small" href="https://drive.google.com/drive/folders/${fid}" target="_blank" rel="noopener">Open in Google Drive</a>`
+              : ""
+          }
         </div>
-        ${fid
-          ? `<iframe class="drive-frame" title="${esc(a.title)} photos and videos" loading="lazy"
-                     src="https://drive.google.com/embeddedfolderview?id=${fid}#grid"></iframe>`
-          : `<div class="notice">Photos for this album are coming soon.</div>`}`;
+        ${
+          fid
+            ? `<iframe class="drive-frame" title="${esc(a.title)} photos and videos" loading="lazy" src="https://drive.google.com/embeddedfolderview?id=${fid}#grid"></iframe>`
+            : `<div class="notice">Photos for this album are coming soon.</div>`
+        }
+      `;
+
       renderGrid(id);
       history.replaceState(null, "", "#" + encodeURIComponent(id));
-      if (scroll) document.getElementById("viewer").scrollIntoView({ behavior: "smooth" });
+
+      if (scroll) {
+        document.getElementById("viewer").scrollIntoView({ behavior: "smooth" });
+      }
     }
 
-    grid.addEventListener("click", e => {
+    // Event Listeners
+    grid.addEventListener("click", (e) => {
       const btn = e.target.closest(".album");
       if (btn) showAlbum(btn.dataset.id, true);
     });
 
-    // Open an album directly from a link like gallery.html#event-1
-    showAlbum(decodeURIComponent(location.hash.slice(1)), false);
+    loadAlbums();
   </script>
-
 </body>
 </html>

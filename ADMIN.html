@@ -36,7 +36,7 @@
         <a href="volunteer.html">Volunteer</a>
         <a href="faq.html">FAQ</a>
         <a href="contact.html">Contact</a>
-        <a href="donation.html" class="btn btn-gold btn-small">Donate</a>
+        <a href="donate.html" class="btn btn-gold btn-small">Donate</a>
       </nav>
     </div>
   </header>
@@ -234,7 +234,8 @@
     <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    
     // Your web app's Firebase configuration
     const firebaseConfig = {
     apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
@@ -249,6 +250,7 @@
     // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
+    const db = getFirestore(app);
 
     const loginForm = document.getElementById('login-form');
     const dashboard = document.getElementById('dashboard');
@@ -294,6 +296,101 @@
       await signOut(auth);
       window.scrollTo(0, 0);
     });
+
+    // ===== SAVE EVENT =====
+document.getElementById('event-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('event-status');
+  const time = document.getElementById('event-time').value || "18:00";
+  try {
+    await addDoc(collection(db, "events"), {
+      title: document.getElementById('event-title').value,
+      date: document.getElementById('event-date').value,
+      start: time,
+      end: time,
+      location: document.getElementById('event-location').value || "EICCA Center",
+      description: document.getElementById('event-desc').value,
+      createdAt: new Date().toISOString()
+    });
+    status.textContent = "✅ Event saved! It will now show on Events page.";
+    status.style.display = "block";
+    e.target.reset();
+    loadAdminEvents();
+  } catch(err) {
+    status.textContent = "Error: " + err.message;
+    status.style.display = "block";
+  }
+});
+
+// ===== SAVE ANNOUNCEMENT =====
+document.getElementById('announcement-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('ann-status');
+  try {
+    await addDoc(collection(db, "announcements"), {
+      title: document.getElementById('ann-title').value,
+      body: document.getElementById('ann-message').value,
+      date: new Date().toISOString().slice(0,10),
+      expires: "2027-12-31",
+      important: false,
+      showHome: document.getElementById('show-home').checked,
+      createdAt: new Date().toISOString()
+    });
+    status.textContent = "✅ Announcement posted!";
+    status.style.display = "block";
+    e.target.reset();
+    loadAdminAnnouncements();
+  } catch(err) {
+    status.textContent = "Error: " + err.message;
+    status.style.display = "block";
+  }
+});
+
+// ===== SAVE ALBUM =====
+document.getElementById('album-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('album-status');
+  try {
+    await addDoc(collection(db, "albums"), {
+      title: document.getElementById('album-title').value,
+      date: document.getElementById('album-date').value,
+      description: document.getElementById('album-desc').value,
+      folder: document.getElementById('album-link').value,
+      createdAt: new Date().toISOString()
+    });
+    status.textContent = "✅ Album saved!";
+    e.target.reset();
+  } catch(err) {
+    status.textContent = "Error: " + err.message;
+  }
+});
+
+// ===== SHOW LISTS IN ADMIN =====
+async function loadAdminEvents(){
+  const list = document.getElementById('admin-events-list');
+  const snap = await getDocs(query(collection(db, "events"), orderBy("date")));
+  list.innerHTML = snap.empty ? "<p>No events yet.</p>" : "";
+  snap.forEach(d => {
+    const ev = d.data();
+    list.innerHTML += `<p>${ev.date} - ${ev.title} <button onclick="deleteEvent('${d.id}')">Delete</button></p>`;
+  });
+}
+async function loadAdminAnnouncements(){
+  const list = document.getElementById('admin-announcements-list');
+  const snap = await getDocs(query(collection(db, "announcements"), orderBy("date", "desc")));
+  list.innerHTML = snap.empty ? "<p>No announcements yet.</p>" : "";
+  snap.forEach(d => {
+    const a = d.data();
+    list.innerHTML += `<p>${a.date} - ${a.title} <button onclick="deleteAnn('${d.id}')">Delete</button></p>`;
+  });
+}
+window.deleteEvent = async (id) => { await deleteDoc(doc(db, "events", id)); loadAdminEvents(); };
+window.deleteAnn = async (id) => { await deleteDoc(doc(db, "announcements", id)); loadAdminAnnouncements(); };
+
+// Load lists when you log in
+onAuthStateChanged(auth, (user) => {
+  if (user) { loadAdminEvents(); loadAdminAnnouncements(); }
+});
   </script>
 
 </body>
