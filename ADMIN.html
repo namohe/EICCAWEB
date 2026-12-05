@@ -4,18 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | EICCA</title>
-  <meta name="description" content="EICCA Admin Dashboard: manage content, events, announcements, memberships, donations, photos and documents.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@600;800&family=Noto+Sans+Ethiopic:wght@600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ===== HEADER / NAV ===== -->
+  <!-- Site Header -->
   <header class="site-header">
     <div class="container header-inner">
-        <span class="logo-mark">E</span>
+      <a href="index.html" class="logo">
         <span class="logo-text">EICCA</span>
       </a>
 
@@ -36,54 +32,48 @@
         <a href="volunteer.html">Volunteer</a>
         <a href="faq.html">FAQ</a>
         <a href="contact.html">Contact</a>
-        <a href="donate.html" class="btn btn-gold btn-small">Donate</a>
+        <a href="donation.html" class="btn btn-gold btn-small">Donate</a>
       </nav>
     </div>
   </header>
 
+  <!-- Main Content -->
   <main>
-
-    <!-- ===== PAGE BANNER ===== -->
+    <!-- Banner -->
     <section class="page-banner">
       <div class="container">
         <h1>Admin Dashboard</h1>
+        <div class="page-links">
+          <a href="#dashboard">Dashboard</a>
+          <a href="#events">Events</a>
+          <a href="#announcements">Announcements</a>
+          <a href="#add-album">Gallery</a>
+        </div>
       </div>
     </section>
 
-    <!-- ===== ===== SECURE ADMIN LOGIN ===== -->
+    <!-- Admin Login -->
     <section class="section" id="login-section">
       <div class="container">
         <h2 class="section-title">Secure Admin Login</h2>
-        <p style="text-align:center;">This area is for EICCA board members and authorized admins only.</p>
+        <p style="text-align: center;">This area is for EICCA board members and authorized admins only.</p>
 
-      <form class="form form-centered" id="login-form" action="javascript:void(0);">
+        <form class="form form-centered" id="login-form" action="javascript:void(0);">
           <label for="admin-email">Email *</label>
-          <input type="email" id="admin-email" name="email" placeholder="admin@eicca.org" required>
+          <input type="email" id="admin-email" required placeholder="admin@eicca.org">
 
           <label for="admin-password">Password *</label>
-          <input type="password" id="admin-password" name="password" placeholder="••••••••" required>
+          <input type="password" id="admin-password" required placeholder="••••••••">
 
           <button type="submit" class="btn btn-gold">Log In</button>
-          <p id="login-error" style="color: #B00020; text-align:center; display:none;"></p>
+          <p id="login-error" style="color: #B00020; text-align: center; display: none;"></p>
         </form>
       </div>
     </section>
 
-    <!-- ===== DASHBOARD - HIDDEN UNTIL LOGIN ===== -->
-    <div id="dashboard" style="display:none;">
-
-      <!-- ===== OVERVIEW ===== -->
-      <section class="section section-alt">
-        <div class="container">
-          <h2 class="section-title">Manage Website Content</h2>
-          <div class="team">
-            <article class="member"><p class="role">Manage Events</p><a href="#events">Add Events</a></article>
-            <article class="member"><p class="role">View Applications</p><a href="#memberships">View Applications</a></article>
-            <article class="member"><p class="role">View Donations</p><a href="#donations">View Donation</a></article>
-            <article class="member"><p class="role">New Announcements</p><a href="#announcements">Post Announcement</a></article></div>
-            </div>
-      </section>
-      <!-- ===== ADD / EDIT EVENTS ===== -->
+    <!-- Authenticated Dashboard -->
+    <div id="dashboard" style="display: none;">
+      <!-- Manage Events -->
       <section class="section" id="events">
         <div class="container">
           <h2 class="section-title">Add / Edit Events</h2>
@@ -92,129 +82,144 @@
             <div class="form-grid">
               <div class="field full">
                 <label for="event-title">Event Title *</label>
-                <input type="text" id="event-title" name="event_title" placeholder="Ex: Community Iftar" required>
+                <input type="text" id="event-title" required placeholder="Ex: Community Iftar">
               </div>
+
               <div class="field">
                 <label for="event-date">Date *</label>
-                <input type="date" id="event-date" name="event_date" required>
+                <input type="date" id="event-date" required>
               </div>
+
               <div class="field">
-                <label for="event-time">Start Time</label>
-                <input type="time" id="event-time" name="event_time" value="18:00">
+                <label for="event-time">Start Time *</label>
+                <input type="time" id="event-time" required value="18:00">
               </div>
+
               <div class="field">
-                <label for="event-end-time">End Time</label>
-                <input type="time" id="event-end-time" name="event_end_time" value="20:00">
+                <label for="event-end-time">End Time *</label>
+                <input type="time" id="event-end-time" required value="20:00">
               </div>
+
               <div class="field full">
                 <label for="event-location">Location</label>
-                <input type="text" id="event-location" name="event_location" placeholder="phoenix">
+                <input type="text" id="event-location" placeholder="phoenix">
               </div>
+
               <div class="field full">
                 <label for="event-desc">Description</label>
-                <textarea id="event-desc" name="event_desc" rows="4" placeholder="Event details..."></textarea>
+                <textarea id="event-desc" rows="4" placeholder="Event details..."></textarea>
               </div>
             </div>
+
             <button type="submit" class="btn btn-gold">Save Event</button>
-            <p id="event-status" style="text-align:center; display:none;"></p>
+            <p id="event-status" style="text-align: center; display: none;"></p>
           </form>
 
-          <h3 class="sub-title">Upcoming Events</h3>
+          <h3 class="sub-title">Saved Events </h3>
           <div id="admin-events-list">
             <p>Loading events...</p>
           </div>
         </div>
       </section>
 
-      <!-- ===== POST ANNOUNCEMENTS ===== -->
+      <!-- Manage Announcements -->
       <section class="section section-alt" id="announcements">
         <div class="container">
           <h2 class="section-title">Post Announcements</h2>
+
           <form class="form-card" id="announcement-form">
             <div class="form-grid">
               <div class="field full">
                 <label for="ann-title">Announcement Title *</label>
-                <input type="text" id="ann-title" name="ann_title" placeholder="Ex: Center Closed on Holiday" required>
+                <input type="text" id="ann-title" required>
               </div>
+
               <div class="field full">
                 <label for="ann-message">Message *</label>
-                <textarea id="ann-message" name="ann_message" rows="4" placeholder="Write your announcement..." required></textarea>
+                <textarea id="ann-message" rows="4" required></textarea>
               </div>
+
+              <div class="field">
+                <label for="ann-expires">Expires</label>
+                <input type="date" id="ann-expires">
+              </div>
+
+              <div class="field">
+                <label class="check">
+                  <input type="checkbox" id="ann-important">
+                  <span> Mark as Important</span>
+                </label>
+              </div>
+
               <div class="field full">
-                <label class="check"><input type="checkbox" id="show-home" name="show_home"><span>Show on Home Page</span></label>
+                <label class="check">
+                  <input type="checkbox" id="show-home">
+                  <span> Show on Home Page</span>
+                </label>
               </div>
             </div>
+
             <button type="submit" class="btn btn-gold">Post Announcement</button>
-            <p id="ann-status" style="text-align:center; display:none;"></p>
+            <p id="ann-status" style="text-align: center; display: none;"></p>
           </form>
-          <div id="admin-announcements-list" style="margin-top:20px;"></div>
+
+          <h3 class="sub-title">Saved Announcements</h3>
+          <div id="admin-announcements-list"></div>
         </div>
       </section>
 
-      <!-- ===== VIEW MEMBERSHIP APPLICATIONS ===== -->
-      <section class="section" id="memberships">
-        <div class="container">
-          <h2 class="section-title">View Membership Applications</h2>
-          <div class="notice">
-            <p>Applications are sent by email via Formspree.</p>
-            <p>Check the Formspree inbox / email for new applications.</p>
-          </div>
-          <br>
-          <a href="https://formspree.io/forms" target="_blank" class="btn btn-gold">Open Formspree Submissions</a>
-        </div>
-      </section>
-
-      <!-- ===== VIEW DONATIONS ===== -->
-      <section class="section section-alt" id="donations">
-        <div class="container">
-          <h2 class="section-title">View Donations</h2>
-          <div class="notice">
-            <p>Donations come through Zelle. Check the EICCA Zelle / bank account to confirm.</p>
-            <p>There is no automatic list on GitHub Pages — admin confirms manually from Zelle.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== UPLOAD PHOTOS AND DOCUMENTS ===== -->
+      <!-- Manage Photo Albums -->
       <section class="section" id="add-album">
-      <div class="container">
-        <h2 class="section-title">Add Photo Album</h2>
-        <form class="form-card" id="album-form">
-          <div class="form-grid">
-            <div class="field full"><label for="album-title">Event Name *</label><input type="text" id="album-title" required></div>
-            <div class="field full"><label for="album-date">Date *</label><input type="date" id="album-date" required></div>
-            <div class="field full"><label for="album-desc">Description</label><textarea id="album-desc" rows="3"></textarea></div>
-            <div class="field full"><label for="album-link">Google Drive Folder Link *</label><input type="url" id="album-link" required></div>
-          </div>
-          <button type="submit" class="btn btn-gold">Save Album</button>
-          <p id="album-status" style="text-align:center;"></p>
-        </form>
-      </div>
-    </section>
+        <div class="container">
+          <h2 class="section-title">Add Photo Album / Gallery</h2>
 
+          <form class="form-card" id="album-form">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="album-title">Event Name *</label>
+                <input type="text" id="album-title" required>
+              </div>
+
+              <div class="field full">
+                <label for="album-date">Date *</label>
+                <input type="date" id="album-date" required>
+              </div>
+
+              <div class="field full">
+                <label for="album-desc">Description</label>
+                <textarea id="album-desc" rows="3"></textarea>
+              </div>
+
+              <div class="field full">
+                <label for="album-link">Google Drive Folder Link *</label>
+                <input type="url" id="album-link" required placeholder="https://drive.google.com/drive/folders/...">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold">Save Album</button>
+            <p id="album-status" style="text-align: center;"></p>
+          </form>
+
+          <h3 class="sub-title">Saved Galleries </h3>
+          <div id="admin-albums-list"></div>
+        </div>
+      </section>
+
+      <!-- Logout -->
       <section class="section section-alt">
-        <div class="container" style="text-align:center;">
+        <div class="container" style="text-align: center;">
           <button id="logout-btn" class="btn btn-gold">Log Out</button>
         </div>
       </section>
-
     </div>
-
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Site Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
         <h4>EICCA</h4>
         <p>Ethiopian Islamic Community Center of Arizona</p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <a href="about.html">About</a>
-        <a href="programs.html">Programs</a>
-        <a href="events.html">Events</a>
-        <a href="membership.html">Membership</a>
       </div>
       <div>
         <h4>Contact</h4>
@@ -226,175 +231,261 @@
     </div>
   </footer>
 
-  // Allow login on Firebase
-    <script type="module">
+  <!-- Firebase Auth & Firestore Admin Logic -->
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-    apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
-    authDomain: "eiccalogin.firebaseapp.com",
-    projectId: "eiccalogin",
-    storageBucket: "eiccalogin.firebasestorage.app",
-    messagingSenderId: "478057300059",
-    appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
-    measurementId: "G-8T8HRN17S4"
-  };
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      getDocs,
+      deleteDoc,
+      doc,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Initialize Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyB5JpOK5WQzsHk7GUqHLOJhXBBgV-0Ikr0",
+      authDomain: "eiccalogin.firebaseapp.com",
+      projectId: "eiccalogin",
+      storageBucket: "eiccalogin.firebasestorage.app",
+      messagingSenderId: "478057300059",
+      appId: "1:478057300059:web:de7486198f1d97a5d53f7e",
+      measurementId: "G-8T8HRN17S4"
+    };
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const loginForm = document.getElementById('login-form');
-    const dashboard = document.getElementById('dashboard');
-    const loginSection = document.getElementById('login-section');
-    const logoutBtn = document.getElementById('logout-btn');
-    const errorMsg = document.getElementById('login-error');
+    // DOM References
+    const loginForm = document.getElementById("login-form");
+    const dashboard = document.getElementById("dashboard");
+    const loginSection = document.getElementById("login-section");
+    const logoutBtn = document.getElementById("logout-btn");
+    const errorMsg = document.getElementById("login-error");
 
-    // Show dashboard only if logged in
+    function showStatus(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    // Auth State Observer
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        loginSection.style.display = 'none';
-        dashboard.style.display = 'block';
+        loginSection.style.display = "none";
+        dashboard.style.display = "block";
+        loadAll();
       } else {
-        loginSection.style.display = 'block';
-        dashboard.style.display = 'none';
+        loginSection.style.display = "block";
+        dashboard.style.display = "none";
       }
     });
 
-    // Log in
-    loginForm.addEventListener('submit', async (e) => {
+    // Login & Logout Handlers
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById('admin-email').value;
-      const password = document.getElementById('admin-password').value;
-
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-        errorMsg.style.display = 'none';
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("admin-email").value,
+          document.getElementById("admin-password").value
+        );
+        errorMsg.style.display = "none";
       } catch (error) {
-        console.log(error.code);
-        if (error.code === 'auth/invalid-credential') {
-          errorMsg.textContent = "Wrong email or password. Check Firebase Users to make sure this account exists.";
-        } else if (error.code === 'auth/unauthorized-domain') {
-          errorMsg.textContent = "This domain is not in Firebase Authorized Domains. Add your github.io domain in Firebase.";
-        } else {
-          errorMsg.textContent = "Login failed: " + error.code;
-        }
-        errorMsg.style.display = 'block';
+        errorMsg.textContent =
+          error.code === "auth/invalid-credential"
+            ? "Wrong email or password."
+            : "Login failed: " + error.code;
+        errorMsg.style.display = "block";
       }
     });
 
-    // Log out
-    logoutBtn.addEventListener('click', async () => {
+    logoutBtn.addEventListener("click", async () => {
       await signOut(auth);
       window.scrollTo(0, 0);
     });
 
-    // ===== SAVE EVENT =====
-document.getElementById('event-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('event-status');
-  const time = document.getElementById('event-time').value || "18:00";
-  try {
-    await addDoc(collection(db, "events"), {
-      title: document.getElementById('event-title').value,
-      date: document.getElementById('event-date').value,
-      start: time,
-      end: time,
-      location: document.getElementById('event-location').value || "phoenix",
-      description: document.getElementById('event-desc').value,
-      createdAt: new Date().toISOString()
+    // Save Event (Start & End Times)
+    document.getElementById("event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const startTime = document.getElementById("event-time").value;
+      const endTime = document.getElementById("event-end-time").value;
+      console.log("Saving event:", startTime, "to", endTime);
+
+      if (!startTime || !endTime) {
+        alert("Please pick both a Start Time and an End Time.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "events"), {
+          title: document.getElementById("event-title").value,
+          date: document.getElementById("event-date").value,
+          start: startTime,
+          end: endTime,
+          location: document.getElementById("event-location").value || "EICCA Center",
+          description: document.getElementById("event-desc").value,
+          createdAt: new Date().toISOString()
+        });
+
+        showStatus("event-status", `✅ Event saved! ${startTime} to ${endTime}`);
+        e.target.reset();
+        document.getElementById("event-time").value = "18:00";
+        document.getElementById("event-end-time").value = "20:00";
+        loadAdminEvents();
+      } catch (err) {
+        showStatus("event-status", "Error: " + err.message);
+      }
     });
-    status.textContent = "✅ Event saved! It will now show on Events page.";
-    status.style.display = "block";
-    e.target.reset();
-    loadAdminEvents();
-  } catch(err) {
-    status.textContent = "Error: " + err.message;
-    status.style.display = "block";
-  }
-});
 
-// ===== SAVE ANNOUNCEMENT =====
-document.getElementById('announcement-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('ann-status');
-  try {
-    await addDoc(collection(db, "announcements"), {
-      title: document.getElementById('ann-title').value,
-      body: document.getElementById('ann-message').value,
-      date: new Date().toISOString().slice(0,10),
-      expires: "2027-12-31",
-      important: false,
-      showHome: document.getElementById('show-home').checked,
-      createdAt: new Date().toISOString()
+    // Save Announcement
+    document.getElementById("announcement-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, "announcements"), {
+          title: document.getElementById("ann-title").value,
+          body: document.getElementById("ann-message").value,
+          date: new Date().toISOString().slice(0, 10),
+          expires: document.getElementById("ann-expires").value || "2027-12-31",
+          important: document.getElementById("ann-important").checked,
+          showHome: document.getElementById("show-home").checked,
+          createdAt: new Date().toISOString()
+        });
+        showStatus("ann-status", "✅ Announcement posted!");
+        e.target.reset();
+        loadAdminAnnouncements();
+      } catch (err) {
+        showStatus("ann-status", "Error: " + err.message);
+      }
     });
-    status.textContent = "✅ Announcement posted!";
-    status.style.display = "block";
-    e.target.reset();
-    loadAdminAnnouncements();
-  } catch(err) {
-    status.textContent = "Error: " + err.message;
-    status.style.display = "block";
-  }
-});
 
-// ===== SAVE ALBUM =====
-document.getElementById('album-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const status = document.getElementById('album-status');
-  try {
-    await addDoc(collection(db, "albums"), {
-      title: document.getElementById('album-title').value,
-      date: document.getElementById('album-date').value,
-      description: document.getElementById('album-desc').value,
-      folder: document.getElementById('album-link').value,
-      createdAt: new Date().toISOString()
+    // Save Photo Album
+    document.getElementById("album-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, "albums"), {
+          title: document.getElementById("album-title").value,
+          date: document.getElementById("album-date").value,
+          description: document.getElementById("album-desc").value,
+          folder: document.getElementById("album-link").value,
+          createdAt: new Date().toISOString()
+        });
+        showStatus("album-status", "✅ Album saved!");
+        e.target.reset();
+        loadAdminAlbums();
+      } catch (err) {
+        showStatus("album-status", "Error: " + err.message);
+      }
     });
-    status.textContent = "✅ Album saved!";
-    e.target.reset();
-  } catch(err) {
-    status.textContent = "Error: " + err.message;
-  }
-});
 
-// ===== SHOW LISTS IN ADMIN =====
-async function loadAdminEvents(){
-  const list = document.getElementById('admin-events-list');
-  const snap = await getDocs(query(collection(db, "events"), orderBy("date")));
-  list.innerHTML = snap.empty ? "<p>No events yet.</p>" : "";
-  snap.forEach(d => {
-    const ev = d.data();
-   // Events
-  list.innerHTML += `<p><span>${ev.date} - ${ev.title}</span> <button type="button" data-del-event="${d.id}">Delete</button></p>`;
+    // Data Loaders
+    async function loadAdminEvents() {
+      const list = document.getElementById("admin-events-list");
+      try {
+        const snap = await getDocs(query(collection(db, "events"), orderBy("date")));
+        if (snap.empty) {
+          list.innerHTML = "<p>No events yet.</p>";
+          return;
+        }
+        list.innerHTML = "";
+        snap.forEach((d) => {
+          const ev = d.data();
+          list.innerHTML += `
+            <p>
+              <span>${ev.date} &bull; ${ev.title} &bull; ${ev.start} to ${ev.end}</span>
+              <button type="button" data-del-event="${d.id}">Delete</button>
+            </p>
+          `;
+        });
+      } catch (e) {
+        list.innerHTML = "<p>Could not load: " + e.message + "</p>";
+      }
+    }
 
-  // Announcements
-  list.innerHTML += `<p><span>${a.date} - ${a.title}</span> <button type="button" data-del-ann="${d.id}">Delete</button></p>`;
+    async function loadAdminAnnouncements() {
+      const list = document.getElementById("admin-announcements-list");
+      try {
+        const snap = await getDocs(query(collection(db, "announcements"), orderBy("date", "desc")));
+        if (snap.empty) {
+          list.innerHTML = "<p>No announcements yet.</p>";
+          return;
+        }
+        list.innerHTML = "";
+        snap.forEach((d) => {
+          const a = d.data();
+          list.innerHTML += `
+            <p>
+              <span>${a.date} &bull; ${a.title}</span>
+              <button type="button" data-del-ann="${d.id}">Delete</button>
+            </p>
+          `;
+        });
+      } catch (e) {
+        list.innerHTML = "<p>Could not load: " + e.message + "</p>";
+      }
+    }
 
-  // Albums
-  list.innerHTML += `<p><span>${a.date} - ${a.title}</span> <button type="button" data-del-album="${d.id}">Delete</button></p>`;
-  });
-}
-async function loadAdminAnnouncements(){
-  const list = document.getElementById('admin-announcements-list');
-  const snap = await getDocs(query(collection(db, "announcements"), orderBy("date", "desc")));
-  list.innerHTML = snap.empty ? "<p>No announcements yet.</p>" : "";
-  snap.forEach(d => {
-    const a = d.data();
-    list.innerHTML += `<p>${a.date} - ${a.title} <button onclick="deleteAnn('${d.id}')">Delete</button></p>`;
-  });
-}
-window.deleteEvent = async (id) => { await deleteDoc(doc(db, "events", id)); loadAdminEvents(); };
-window.deleteAnn = async (id) => { await deleteDoc(doc(db, "announcements", id)); loadAdminAnnouncements(); };
+    async function loadAdminAlbums() {
+      const list = document.getElementById("admin-albums-list");
+      try {
+        const snap = await getDocs(query(collection(db, "albums"), orderBy("date", "desc")));
+        if (snap.empty) {
+          list.innerHTML = "<p>No galleries yet.</p>";
+          return;
+        }
+        list.innerHTML = "";
+        snap.forEach((d) => {
+          const a = d.data();
+          list.innerHTML += `
+            <p>
+              <span>${a.date} &bull; ${a.title}</span>
+              <button type="button" data-del-album="${d.id}">Delete</button>
+            </p>
+          `;
+        });
+      } catch (e) {
+        list.innerHTML = "<p>Could not load: " + e.message + "</p>";
+      }
+    }
 
-// Load lists when you log in
-onAuthStateChanged(auth, (user) => {
-  if (user) { loadAdminEvents(); loadAdminAnnouncements(); }
-});
+    function loadAll() {
+      loadAdminEvents();
+      loadAdminAnnouncements();
+      loadAdminAlbums();
+    }
+
+    // Delete Event Delegation
+    document.addEventListener("click", async (ev) => {
+      const eBtn = ev.target.closest("[data-del-event]");
+      const aBtn = ev.target.closest("[data-del-ann]");
+      const alBtn = ev.target.closest("[data-del-album]");
+
+      if (eBtn) {
+        if (!confirm("Delete this event?")) return;
+        await deleteDoc(doc(db, "events", eBtn.dataset.delEvent));
+        loadAdminEvents();
+      }
+      if (aBtn) {
+        if (!confirm("Delete this announcement?")) return;
+        await deleteDoc(doc(db, "announcements", aBtn.dataset.delAnn));
+        loadAdminAnnouncements();
+      }
+      if (alBtn) {
+        if (!confirm("Delete this gallery? This only removes it from the site, not your Google Drive folder.")) return;
+        await deleteDoc(doc(db, "albums", alBtn.dataset.delAlbum));
+        loadAdminAlbums();
+      }
+    });
   </script>
-
 </body>
 </html>
