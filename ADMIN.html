@@ -65,7 +65,7 @@
         <h2 class="section-title">Secure Admin Login</h2>
         <p style="text-align:center;">This area is for EICCA board members and authorized admins only.</p>
 
-        <form class="form form-centered" id="login-form">
+      <form class="form form-centered" id="login-form" action="javascript:void(0);">
           <label for="admin-email">Email *</label>
           <input type="email" id="admin-email" name="email" placeholder="admin@eicca.org" required>
 
@@ -223,7 +223,7 @@
       </div>
       <div>
         <h4>Contact</h4>
-        <p>info@your-email.org<br>(000) 000-0000</p>
+        <p>eicca616@email.org</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -231,7 +231,8 @@
     </div>
   </footer>
 
-  <script>
+  // Allow login on Firebase
+  <script type="module">
     // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
