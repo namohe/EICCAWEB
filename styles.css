@@ -977,6 +977,83 @@ button.btn-gold { border: none; cursor: pointer; font-family: inherit; font-size
   .check-group { grid-template-columns: 1fr; }
 }
 
+/* ===== ADMIN LISTS - match rest of site ===== */
+#admin-events-list,
+#admin-announcements-list,
+#admin-albums-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#admin-events-list p,
+#admin-announcements-list p,
+#admin-albums-list p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  border: 1px solid #e8ddc8;
+  border-left: 5px solid #c9a227; /* gold */
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 0;
+  font-size: 0.95rem;
+  color: #3a2e1e; /* brown text */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+#admin-events-list p span,
+#admin-announcements-list p span,
+#admin-albums-list p span {
+  flex: 1;
+}
+
+/* Delete button - match your btn-line / btn-gold style */
+#admin-events-list button,
+#admin-announcements-list button,
+#admin-albums-list button {
+  flex-shrink: 0;
+  background: transparent;
+  color: #8a1a1a;
+  border: 1px solid #d9a5a5;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#admin-events-list button:hover,
+#admin-announcements-list button:hover,
+#admin-albums-list button:hover {
+  background: #8a1a1a;
+  color: #fff;
+  border-color: #8a1a1a;
+}
+
+/* Success / error messages - match notice boxes */
+#event-status,
+#ann-status,
+#album-status {
+  background: #eef6ee; /* light green */
+  border: 1px solid #b8d8b8;
+  color: #2e5d2e;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 14px !important;
+  font-weight: 600;
+}
+
+/* Sub-titles in admin */
+.sub-title {
+  margin-top: 28px;
+  font-size: 1.2rem;
+  color: #3a2e1e;
+}
 
 /* ===== TABLET ===== */
 @media (max-width: 900px) {

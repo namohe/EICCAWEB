@@ -47,18 +47,10 @@
     <section class="page-banner">
       <div class="container">
         <h1>Admin Dashboard</h1>
-        <div class="page-links">
-          <a href="#dashboard">Dashboard</a>
-          <a href="#events">Events</a>
-          <a href="#announcements">Announcements</a>
-          <a href="#memberships">Memberships</a>
-          <a href="#donations">Donations</a>
-          <a href="#uploads">Uploads</a>
-        </div>
       </div>
     </section>
 
-    ===== SECURE ADMIN LOGIN =====
+    <!-- ===== ===== SECURE ADMIN LOGIN ===== -->
     <section class="section" id="login-section">
       <div class="container">
         <h2 class="section-title">Secure Admin Login</h2>
@@ -85,10 +77,10 @@
         <div class="container">
           <h2 class="section-title">Manage Website Content</h2>
           <div class="team">
-            <article class="member"><h3>—</h3><p class="role">Upcoming Events</p><a href="#events">Manage Events →</a></article>
-            <article class="member"><h3>—</h3><p class="role">New Membership Applications</p><a href="#memberships">View Applications →</a></article>
-            <article class="member"><h3>—</h3><p class="role">Donations This Month</p><a href="#donations">View Donations →</a></article>
-            <article class="member"><h3>—</h3><p class="role">New Announcements</p><a href="#announcements">Post Announcement →</a></article></div>
+            <article class="member"><p class="role">Manage Events</p><a href="#events">Add Events</a></article>
+            <article class="member"><p class="role">View Applications</p><a href="#memberships">View Applications</a></article>
+            <article class="member"><p class="role">View Donations</p><a href="#donations">View Donation</a></article>
+            <article class="member"><p class="role">New Announcements</p><a href="#announcements">Post Announcement</a></article></div>
             </div>
       </section>
       <!-- ===== ADD / EDIT EVENTS ===== -->
@@ -107,12 +99,16 @@
                 <input type="date" id="event-date" name="event_date" required>
               </div>
               <div class="field">
-                <label for="event-time">Time</label>
-                <input type="time" id="event-time" name="event_time">
+                <label for="event-time">Start Time</label>
+                <input type="time" id="event-time" name="event_time" value="18:00">
+              </div>
+              <div class="field">
+                <label for="event-end-time">End Time</label>
+                <input type="time" id="event-end-time" name="event_end_time" value="20:00">
               </div>
               <div class="field full">
                 <label for="event-location">Location</label>
-                <input type="text" id="event-location" name="event_location" placeholder="EICCA Center">
+                <input type="text" id="event-location" name="event_location" placeholder="phoenix">
               </div>
               <div class="field full">
                 <label for="event-desc">Description</label>
@@ -308,7 +304,7 @@ document.getElementById('event-form').addEventListener('submit', async (e) => {
       date: document.getElementById('event-date').value,
       start: time,
       end: time,
-      location: document.getElementById('event-location').value || "EICCA Center",
+      location: document.getElementById('event-location').value || "phoenix",
       description: document.getElementById('event-desc').value,
       createdAt: new Date().toISOString()
     });
@@ -372,7 +368,14 @@ async function loadAdminEvents(){
   list.innerHTML = snap.empty ? "<p>No events yet.</p>" : "";
   snap.forEach(d => {
     const ev = d.data();
-    list.innerHTML += `<p>${ev.date} - ${ev.title} <button onclick="deleteEvent('${d.id}')">Delete</button></p>`;
+   // Events
+  list.innerHTML += `<p><span>${ev.date} - ${ev.title}</span> <button type="button" data-del-event="${d.id}">Delete</button></p>`;
+
+  // Announcements
+  list.innerHTML += `<p><span>${a.date} - ${a.title}</span> <button type="button" data-del-ann="${d.id}">Delete</button></p>`;
+
+  // Albums
+  list.innerHTML += `<p><span>${a.date} - ${a.title}</span> <button type="button" data-del-album="${d.id}">Delete</button></p>`;
   });
 }
 async function loadAdminAnnouncements(){
