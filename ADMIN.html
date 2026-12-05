@@ -48,7 +48,7 @@
     </section>
 
     <!-- Admin Login -->
-      <section class="section" id="login-section" style="display:none;">
+      <section class="section" id="login-section">
       <div class="container">
         <h2 class="section-title">Secure Admin Login</h2>
         <p style="text-align: center;">This area is for EICCA board members and authorized admins only.</p>
@@ -229,8 +229,9 @@
   <!-- Firebase Auth & Firestore Admin Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth,
+      import {
+      initializeAuth,
+      inMemoryPersistence,
       signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
@@ -257,7 +258,7 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+    const auth = initializeAuth(app, { persistence: inMemoryPersistence });
     const db = getFirestore(app);
 
     // DOM References
@@ -295,6 +296,7 @@
           document.getElementById("admin-password").value
         );
         errorMsg.style.display = "none";
+        loginForm.reset();
       } catch (error) {
         errorMsg.textContent =
           error.code === "auth/invalid-credential"
