@@ -86,44 +86,48 @@
         <div class="container">
           <h2 class="section-title">Manage Website Content</h2>
           <div class="team">
-            <article class="member"><h3>3</h3><p class="role">Upcoming Events</p><a href="#events">Manage Events →</a></article>
-            <article class="member"><h3>5</h3><p class="role">New Membership Applications</p><a href="#memberships">View Applications →</a></article>
-            <article class="member"><h3>12</h3><p class="role">Donations This Month</p><a href="#donations">View Donations →</a></article>
-            <article class="member"><h3>2</h3><p class="role">New Announcements</p><a href="#announcements">Post Announcement →</a></article>
-          </div>
-        </div>
+            <article class="member"><h3>—</h3><p class="role">Upcoming Events</p><a href="#events">Manage Events →</a></article>
+            <article class="member"><h3>—</h3><p class="role">New Membership Applications</p><a href="#memberships">View Applications →</a></article>
+            <article class="member"><h3>—</h3><p class="role">Donations This Month</p><a href="#donations">View Donations →</a></article>
+            <article class="member"><h3>—</h3><p class="role">New Announcements</p><a href="#announcements">Post Announcement →</a></article></div>
+            </div>
       </section>
-
       <!-- ===== ADD / EDIT EVENTS ===== -->
       <section class="section" id="events">
         <div class="container">
           <h2 class="section-title">Add / Edit Events</h2>
 
-          <form class="form" action="#" method="post">
-            <label for="event-title">Event Title *</label>
-            <input type="text" id="event-title" name="event_title" placeholder="Ex: Community Iftar" required>
-
-            <label for="event-date">Date *</label>
-            <input type="date" id="event-date" name="event_date" required>
-
-            <label for="event-time">Time</label>
-            <input type="time" id="event-time" name="event_time">
-
-            <label for="event-location">Location</label>
-            <input type="text" id="event-location" name="event_location" placeholder="EICCA Center">
-
-            <label for="event-desc">Description</label>
-            <textarea id="event-desc" name="event_desc" rows="4" placeholder="Event details..."></textarea>
-
+          <form class="form-card" id="event-form">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="event-title">Event Title *</label>
+                <input type="text" id="event-title" name="event_title" placeholder="Ex: Community Iftar" required>
+              </div>
+              <div class="field">
+                <label for="event-date">Date *</label>
+                <input type="date" id="event-date" name="event_date" required>
+              </div>
+              <div class="field">
+                <label for="event-time">Time</label>
+                <input type="time" id="event-time" name="event_time">
+              </div>
+              <div class="field full">
+                <label for="event-location">Location</label>
+                <input type="text" id="event-location" name="event_location" placeholder="EICCA Center">
+              </div>
+              <div class="field full">
+                <label for="event-desc">Description</label>
+                <textarea id="event-desc" name="event_desc" rows="4" placeholder="Event details..."></textarea>
+              </div>
+            </div>
             <button type="submit" class="btn btn-gold">Save Event</button>
+            <p id="event-status" style="text-align:center; display:none;"></p>
           </form>
 
-          <h3 style="margin-top:30px;">Upcoming Events</h3>
-          <table class="admin-table">
-            <tr><th>Event</th><th>Date</th><th>Action</th></tr>
-            <tr><td>Community Iftar</td><td>Dec 20, 2026</td><td><a href="#">Edit</a> | <a href="#">Delete</a></td></tr>
-            <tr><td>Youth Program</td><td>Jan 10, 2027</td><td><a href="#">Edit</a> | <a href="#">Delete</a></td></tr>
-          </table>
+          <h3 class="sub-title">Upcoming Events</h3>
+          <div id="admin-events-list">
+            <p>Loading events...</p>
+          </div>
         </div>
       </section>
 
@@ -131,17 +135,24 @@
       <section class="section section-alt" id="announcements">
         <div class="container">
           <h2 class="section-title">Post Announcements</h2>
-          <form class="form" action="#" method="post">
-            <label for="ann-title">Announcement Title *</label>
-            <input type="text" id="ann-title" name="ann_title" placeholder="Ex: Center Closed on Holiday" required>
-
-            <label for="ann-message">Message *</label>
-            <textarea id="ann-message" name="ann_message" rows="4" placeholder="Write your announcement..." required></textarea>
-
-            <label><input type="checkbox" name="show_home"> Show on Home Page</label>
-
+          <form class="form-card" id="announcement-form">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="ann-title">Announcement Title *</label>
+                <input type="text" id="ann-title" name="ann_title" placeholder="Ex: Center Closed on Holiday" required>
+              </div>
+              <div class="field full">
+                <label for="ann-message">Message *</label>
+                <textarea id="ann-message" name="ann_message" rows="4" placeholder="Write your announcement..." required></textarea>
+              </div>
+              <div class="field full">
+                <label class="check"><input type="checkbox" id="show-home" name="show_home"><span>Show on Home Page</span></label>
+              </div>
+            </div>
             <button type="submit" class="btn btn-gold">Post Announcement</button>
+            <p id="ann-status" style="text-align:center; display:none;"></p>
           </form>
+          <div id="admin-announcements-list" style="margin-top:20px;"></div>
         </div>
       </section>
 
@@ -149,11 +160,12 @@
       <section class="section" id="memberships">
         <div class="container">
           <h2 class="section-title">View Membership Applications</h2>
-          <table class="admin-table">
-            <tr><th>Name</th><th>Email</th><th>Date</th><th>Status</th><th>Action</th></tr>
-            <tr><td>Example Name</td><td>example@email.com</td><td>Dec 1, 2026</td><td>Pending</td><td><a href="#">View</a> | <a href="#">Approve</a></td></tr>
-            <tr><td>Example Name</td><td>example@email.com</td><td>Dec 2, 2026</td><td>Pending</td><td><a href="#">View</a> | <a href="#">Approve</a></td></tr>
-          </table>
+          <div class="notice">
+            <p>Applications are sent by email via Formspree.</p>
+            <p>Check the Formspree inbox / email for new applications.</p>
+          </div>
+          <br>
+          <a href="https://formspree.io/forms" target="_blank" class="btn btn-gold">Open Formspree Submissions</a>
         </div>
       </section>
 
@@ -161,12 +173,10 @@
       <section class="section section-alt" id="donations">
         <div class="container">
           <h2 class="section-title">View Donations</h2>
-          <table class="admin-table">
-            <tr><th>Donor</th><th>Amount</th><th>Method</th><th>Date</th></tr>
-            <tr><td>Anonymous</td><td>$100</td><td>Zelle</td><td>Dec 1, 2026</td></tr>
-            <tr><td>Anonymous</td><td>$50</td><td>Zelle</td><td>Dec 2, 2026</td></tr>
-          </table>
-          <p class="form-note">For Zelle, donations are confirmed manually — admin checks the bank / Zelle account and marks it here.</p>
+          <div class="notice">
+            <p>Donations come through Zelle. Check the EICCA Zelle / bank account to confirm.</p>
+            <p>There is no automatic list on GitHub Pages — admin confirms manually from Zelle.</p>
+          </div>
         </div>
       </section>
 
@@ -174,26 +184,15 @@
       <section class="section" id="uploads">
         <div class="container">
           <h2 class="section-title">Upload Photos and Documents</h2>
-
-          <form class="form" action="#" method="post" enctype="multipart/form-data">
-            <label for="upload-type">What are you uploading?</label>
-            <select id="upload-type" name="upload_type">
-              <option>Gallery Photo</option>
-              <option>Resource PDF - Form</option>
-              <option>Resource PDF - Newsletter</option>
-              <option>Resource PDF - Bylaws</option>
-              <option>Resource PDF - Policy</option>
-              <option>Event Flyer</option>
-            </select>
-
-            <label for="upload-title">Title</label>
-            <input type="text" id="upload-title" name="upload_title" placeholder="Ex: Eid Celebration 2026">
-
-            <label for="upload-file">Choose File *</label>
-            <input type="file" id="upload-file" name="upload_file" required>
-
-            <button type="submit" class="btn btn-gold">Upload</button>
-          </form>
+          <div class="notice">
+            <p><strong>For now, upload through GitHub:</strong></p>
+            <ol class="steps">
+              <li>Go to GitHub → your repo → Upload files</li>
+              <li>Put photos in <code>images/</code> folder</li>
+              <li>Put PDFs in <code>pdfs/</code> folder</li>
+              <li>Then add the link on the Gallery / Resources page</li>
+            </ol>
+          </div>
         </div>
       </section>
 
